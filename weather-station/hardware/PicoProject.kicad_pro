@@ -463,13 +463,25 @@
         "uuid": "2dc83489-ba4e-440d-b1fb-365d64f2f58b"
       }
     ],
-    "used_designators": "C1-2,R1,Y1,#PWR1-4,J1-2,U1-3",
+    "used_designators": "C1-2,R1-3,J1-2,Y1,#PWR1-11,U1-3,X1",
     "variants": []
   },
   "sheets": [
     [
       "2dc83489-ba4e-440d-b1fb-365d64f2f58b",
       "Root"
+    ],
+    [
+      "3b32e297-503e-4b61-a568-f52fa6d4076d",
+      "RP2040"
+    ],
+    [
+      "ea48ed40-c0ce-4c6d-87f8-d3b9e8c623ef",
+      "SSD1306 OLED"
+    ],
+    [
+      "458fdc45-3033-4aa6-a24f-c18b40cc1b2b",
+      "LLCC68"
     ]
   ],
   "text_variables": {},
