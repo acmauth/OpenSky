@@ -50,7 +50,7 @@ Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
 SensirionI2cSht4x tempSensor = SensirionI2cSht4x();
 
 
-void drawBitmap(const uint8_t bitmap[]);
+void drawBitmap(const uint8_t bitmap[], int, int);
 
 void tempScene(float input);
 void atmoScene(float input);
@@ -70,10 +70,11 @@ void setup() {
 
   //Wire.setPins(0,1);
 
-  if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {      // Si la conexion I2C con el OLED falla
-    Serial.println(F("error initializing"));  // imprime en monitor serie
+  if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {      // If the I2C connection to the monitor fails,
+    Serial.println(F("error initializing"));  // print to the serial monitor.
        while (1);
-  }Serial1.println("Hello world");
+  }
+  Serial1.println("Hello world");
 
   display.setTextColor(WHITE);
 
@@ -81,10 +82,8 @@ void setup() {
 
 }
 
-float Temp=0; 
-float Humidity=0;
-
-
+float Temp = 0;
+float Humidity = 0;
 uint8_t tempOutCode;
 
 
@@ -95,12 +94,12 @@ void loop() {
 
   if (tempOutCode == 0){
     tempScene(Temp);
-    delay(1000); // this speeds up the simulation
+    delay(1000);
 
     humidityScene(Humidity);
     delay(1000);
 
-  }else{
+  } else {
 
     // There has been an issue with the measurement... manual intervention required
     display.clearDisplay();
