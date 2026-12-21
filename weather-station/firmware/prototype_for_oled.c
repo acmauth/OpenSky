@@ -56,7 +56,6 @@ void atmoScene(float input);
 void humidityScene(float input);
 
 void setup() {
-  // put your setup code here, to run once:
   Serial1.begin(115200);
   Serial1.println("Hello, Raspberry Pi Pico W!");
 
@@ -87,8 +86,6 @@ uint8_t tempOutCode;
 
 
 void loop() {
-  // put your main code here, to run repeatedly:
-
   tempOutCode = tempSensor.measureHighPrecision(Temp, Humidity);
 
   if (tempOutCode == 0){
