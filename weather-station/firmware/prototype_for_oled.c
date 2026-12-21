@@ -2,6 +2,7 @@
 #include <Adafruit_GFX.h>  
 
 #include <Adafruit_SSD1306.h>
+#include <SensirionI2cSht4x.h>
 
 // 'icon_temp_transparent(1)', 32x32px
 const uint8_t epd_bitmap_icon_temp_transparent_1_ [] = {
@@ -46,14 +47,24 @@ const unsigned char epd_bitmap_pressure_gauge_line_icon_vector [] PROGMEM = {
 
 
 Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
+SensirionI2cSht4x tempSensor = SensirionI2cSht4x();
 
 
 void drawBitmap(const uint8_t bitmap[]);
+
+void tempScene(float input);
+void atmoScene(float input);
+void humidityScene(float input);
 
 void setup() {
   // put your setup code here, to run once:
   Serial1.begin(115200);
   Serial1.println("Hello, Raspberry Pi Pico W!");
+
+  tempSensor.begin(Wire, 0x44);
+
+
+
   
 
 
@@ -67,19 +78,44 @@ void setup() {
   display.setTextColor(WHITE);
 
 
+
 }
+
+float Temp=0; 
+float Humidity=0;
+
+
+uint8_t tempOutCode;
+
 
 void loop() {
   // put your main code here, to run repeatedly:
-  delay(1000); // this speeds up the simulation
 
-  humidityScene(58);
-  delay(1000);
+  tempOutCode = tempSensor.measureHighPrecision(Temp, Humidity);
 
-  atmoScene(10);
-  delay(1000);
+  if (tempOutCode == 0){
+    tempScene(Temp);
+    delay(1000); // this speeds up the simulation
 
-  tempScene(32.2);
+    humidityScene(Humidity);
+    delay(1000);
+
+  }else{
+
+    // There has been an issue with the measurement... manual intervention required
+    display.clearDisplay();
+    display.setCursor(10,10);
+    display.println("Error with temp");
+    display.print("Or humidity");
+    
+    display.display();
+  }
+
+  
+
+  //atmoScene(10);
+  //delay(1000);
+
 }
 
 
