@@ -1,0 +1,152 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "2dc83489-ba4e-440d-b1fb-365d64f2f58b")
+	(paper "A3")
+	(lib_symbols)
+	(sheet
+		(at 122.682 70.612)
+		(size 59.944 46.482)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "3b32e297-503e-4b61-a568-f52fa6d4076d")
+		(property "Sheetname" "RP2040"
+			(at 122.682 69.9004 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "rp2040.kicad_sch"
+			(at 122.682 117.6786 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "PicoProject"
+				(path "/2dc83489-ba4e-440d-b1fb-365d64f2f58b"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 220.98 87.63)
+		(size 41.402 29.972)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "458fdc45-3033-4aa6-a24f-c18b40cc1b2b")
+		(property "Sheetname" "LLCC68"
+			(at 220.98 86.9184 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "llcc68.kicad_sch"
+			(at 220.98 118.1866 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "PicoProject"
+				(path "/2dc83489-ba4e-440d-b1fb-365d64f2f58b"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 227.076 48.514)
+		(size 40.132 24.384)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "ea48ed40-c0ce-4c6d-87f8-d3b9e8c623ef")
+		(property "Sheetname" "SSD1306 OLED"
+			(at 227.076 47.8024 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ssd1306_oled.kicad_sch"
+			(at 227.076 73.4826 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "PicoProject"
+				(path "/2dc83489-ba4e-440d-b1fb-365d64f2f58b"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)
